@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import DashboardLayout from './components/DashboardLayout'
 import LoginPage from './pages/LoginPage'
+import PostLoginMessagePage from './pages/PostLoginMessagePage'
 import SignupPage from './pages/SignupPage'
 import PendingApprovalPage from './pages/PendingApprovalPage'
 import AdminApprovalsPage from './pages/AdminApprovalsPage'
@@ -41,6 +42,7 @@ function App() {
           />
           
           <Route element={<ProtectedRoute />}>
+            <Route path="/welcome" element={<PostLoginMessagePage />} />
             <Route element={<DashboardLayout />}>
               <Route path="/admin/approvals" element={<AdminApprovalsPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
