@@ -66,30 +66,53 @@ export default function ChristmasCountdown() {
   return (
     <div className="flex flex-col items-center gap-3.5 select-none w-full max-w-[420px]">
       <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#F8B2CB]" />
-        <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-zinc-400">
+        <span
+          data-swarm-pop
+          data-swarm-beat="0"
+          className="w-1.5 h-1.5 rounded-full bg-[#F8B2CB]"
+        />
+        <span
+          data-swarm-text
+          data-swarm-beat="0.1"
+          className="text-[11px] font-semibold tracking-[0.26em] uppercase text-zinc-400"
+        >
           {labelTitle}
         </span>
       </div>
 
       <div className="w-full grid grid-cols-4 gap-2.5 sm:gap-3.5 tabular-nums">
-        {units.map((u, idx) => (
-          <div
-            key={u.label}
-            className={`py-3.5 sm:py-4 px-2.5 rounded-2xl flex flex-col items-center justify-center transition-colors ${BLOCK_THEMES[idx]}`}
-          >
-            <span className="text-2xl sm:text-[30px] font-extrabold leading-none tracking-tight">
-              {u.value}
-            </span>
-            <span
-              className={`mt-1.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] ${
-                idx === units.length - 1 ? 'text-zinc-400' : 'text-zinc-500'
-              }`}
+        {units.map((u, idx) => {
+          const tones = ['pink', 'orange', 'blue', 'purple']
+          const beat = (0.2 + idx * 0.18).toFixed(2)
+          return (
+            <div
+              key={u.label}
+              data-swarm-box="card"
+              data-swarm-shade="#E6E7EC"
+              data-swarm-hold="0.28"
+              data-swarm-beat={beat}
+              data-swarm-tone={tones[idx]}
+              className={`py-3.5 sm:py-4 px-2.5 rounded-2xl flex flex-col items-center justify-center ${BLOCK_THEMES[idx]}`}
             >
-              {u.label}
-            </span>
-          </div>
-        ))}
+              <div
+                data-swarm-quiet
+                data-swarm-beat={(0.42 + idx * 0.18).toFixed(2)}
+                className="flex flex-col items-center"
+              >
+                <span className="text-2xl sm:text-[30px] font-extrabold leading-none tracking-tight">
+                  {u.value}
+                </span>
+                <span
+                  className={`mt-1.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] ${
+                    idx === units.length - 1 ? 'text-zinc-400' : 'text-zinc-500'
+                  }`}
+                >
+                  {u.label}
+                </span>
+              </div>
+            </div>
+          )
+        })}
       </div>
     </div>
   )
