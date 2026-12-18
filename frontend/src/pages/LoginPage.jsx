@@ -67,9 +67,9 @@ export default function LoginPage() {
           return
         }
 
-        // Show post-login message before entering dashboard or orders
+        // Navigate to dashboard for admin login path, orders for user login path
         const destination = selectedRole === 'admin' ? '/dashboard' : '/orders'
-        navigate('/welcome', { state: { destination } })
+        navigate(destination, { state: { fromLogin: true } })
       } else {
         // Check for pending approval error
         if (result.error?.includes('pending admin approval')) {
